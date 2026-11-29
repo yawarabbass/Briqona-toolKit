@@ -29,7 +29,7 @@ export default function Home() {
       justifyContent={'center'}
       width={'100%'}
     >
-      <Helmet title={'OmniTools'} />
+      <Helmet title={'Briqona Toolkit'} />
       <Hero />
       <Box my={3}>
         <UserTypeFilter

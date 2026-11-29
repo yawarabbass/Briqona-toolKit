@@ -5,8 +5,8 @@ import Button from '@mui/material/Button';
 import IconButton from '@mui/material/IconButton';
 import MenuIcon from '@mui/icons-material/Menu';
 import { Link, useNavigate } from 'react-router-dom';
-import logo from 'assets/logo.png';
-import logoWhite from 'assets/logo-white.png';
+import briqonaWordmarkLight from 'assets/briqona-wordmark-light.svg';
+import briqonaWordmarkDark from 'assets/briqona-wordmark-dark.svg';
 import {
   Drawer,
   List,
@@ -170,9 +170,20 @@ const Navbar: React.FC<NavbarProps> = ({
     <AppBar
       position="static"
       sx={{
-        background: 'transparent',
+        backgroundColor:
+          theme.palette.mode === 'dark'
+            ? 'var(--briqona-dark)'
+            : 'var(--briqona-light)',
         boxShadow: 'none',
-        color: 'text.primary',
+        color:
+          theme.palette.mode === 'dark'
+            ? 'var(--briqona-light)'
+            : 'var(--briqona-dark)',
+        borderBottom: `1px solid ${
+          theme.palette.mode === 'dark'
+            ? 'var(--briqona-neutral-dark)'
+            : 'var(--briqona-neutral-light)'
+        }`,
         pt: 2
       }}
     >
@@ -184,12 +195,28 @@ const Navbar: React.FC<NavbarProps> = ({
         }}
       >
         <Stack direction="row" spacing={1.5} alignItems="center">
-          <Link to="/">
+          <Link to="/" aria-label="Briqona Toolkit home">
             <img
-              src={theme.palette.mode === 'light' ? logo : logoWhite}
-              width={isMobile ? '120px' : '200px'}
+              src={
+                theme.palette.mode === 'light'
+                  ? briqonaWordmarkLight
+                  : briqonaWordmarkDark
+              }
+              alt="Briqona"
+              width={isMobile ? '100px' : '180px'}
             />
           </Link>
+          <Typography
+            component="span"
+            variant="subtitle2"
+            sx={{
+              color: 'var(--briqona-amber)',
+              fontWeight: 700,
+              whiteSpace: 'nowrap'
+            }}
+          >
+            Toolkit
+          </Typography>
           <Typography
             component="span"
             variant="caption"
@@ -218,7 +245,7 @@ const Navbar: React.FC<NavbarProps> = ({
               onClick={toggleDrawer(true)}
               sx={{
                 '&:hover': {
-                  backgroundColor: theme.palette.primary.main
+                  backgroundColor: 'var(--briqona-amber)'
                 }
               }}
             >
@@ -228,6 +255,18 @@ const Navbar: React.FC<NavbarProps> = ({
               anchor="right"
               open={drawerOpen}
               onClose={toggleDrawer(false)}
+              sx={{
+                '& .MuiDrawer-paper': {
+                  backgroundColor:
+                    theme.palette.mode === 'dark'
+                      ? 'var(--briqona-dark)'
+                      : 'var(--briqona-light)',
+                  color:
+                    theme.palette.mode === 'dark'
+                      ? 'var(--briqona-light)'
+                      : 'var(--briqona-dark)'
+                }
+              }}
             >
               {drawerList}
             </Drawer>

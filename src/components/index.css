@@ -1,3 +1,11 @@
+:root {
+  --briqona-amber: #e8ad1b;
+  --briqona-dark: #1d222a;
+  --briqona-light: #f3f1ec;
+  --briqona-neutral-dark: #3f4550;
+  --briqona-neutral-light: #c1c5cd;
+}
+
 a {
   color: #1c76ce;
 }
