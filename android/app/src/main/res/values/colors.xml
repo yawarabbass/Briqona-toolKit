@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#e8ad1b</color>
+    <color name="colorPrimaryDark">#1d222a</color>
+    <color name="colorAccent">#e8ad1b</color>
+    <color name="briqona_dark">#1d222a</color>
+    <color name="briqona_gray">#3f4550</color>
+</resources>

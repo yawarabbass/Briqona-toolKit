@@ -88,6 +88,10 @@ We strive to offer a variety of tools, including:
 
 Stay tuned as we continue to expand and improve our collection!
 
+## Android exports
+
+On Android, exporting a file opens the Android Share Sheet. Choose an available destination to save or send it; the app does not automatically save exports to Downloads. Temporary copies in the app cache are removed when sharing completes or fails. Browser exports continue to use the browser download behavior.
+
 ## Self-host/Run
 
 ### Docker

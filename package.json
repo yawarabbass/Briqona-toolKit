@@ -24,7 +24,9 @@
     "typecheck": "tsc --project tsconfig.json --noEmit",
     "prepare": "husky install",
     "i18n:pull": "locize download --project-id e7156a3e-66fb-4035-a0f0-cebf1c63a3ba --path ./public/locales",
-    "i18n:sync": "locize sync --project-id e7156a3e-66fb-4035-a0f0-cebf1c63a3ba --path ./public/locales --update-values true --reference-language-only false -compare-modification-time true"
+    "i18n:sync": "locize sync --project-id e7156a3e-66fb-4035-a0f0-cebf1c63a3ba --path ./public/locales --update-values true --reference-language-only false -compare-modification-time true",
+    "cap:copy": "cap copy",
+    "cap:sync": "cap sync"
   },
   "dependencies": {
     "@embedpdf/react-pdf-viewer": "^2.15.1",
@@ -95,7 +97,12 @@
     "to-words": "^5.6.1",
     "type-fest": "^4.35.0",
     "use-deep-compare-effect": "^1.8.1",
-    "yup": "^1.4.0"
+    "yup": "^1.4.0",
+    "@capacitor/android": "6.2.1",
+    "@capacitor/app": "6.0.2",
+    "@capacitor/core": "6.2.1",
+    "@capacitor/filesystem": "6.0.3",
+    "@capacitor/share": "6.0.3"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.3.0",
@@ -135,7 +142,8 @@
     "typescript": "^5.4.5",
     "vite": "^5.2.11",
     "vite-tsconfig-paths": "^4.3.2",
-    "vitest": "^1.6.0"
+    "vitest": "^1.6.0",
+    "@capacitor/cli": "6.2.1"
   },
   "lint-staged": {
     "*.{ts,tsx,js,jsx,json}": "prettier --write"

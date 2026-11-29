@@ -1,7 +1,15 @@
-import { BrowserRouter, useRoutes } from 'react-router-dom';
+import {
+  BrowserRouter,
+  useLocation,
+  useNavigate,
+  useRoutes
+} from 'react-router-dom';
+import { App as CapacitorApp } from '@capacitor/app';
+import { Capacitor, type PluginListenerHandle } from '@capacitor/core';
+import { getAndroidBackAction } from '../utils/nativeBackButton';
 import routesConfig from '../config/routesConfig';
 import Navbar from './Navbar';
-import { Suspense, useState, useEffect } from 'react';
+import { Suspense, useState, useEffect, useRef } from 'react';
 import Loading from './Loading';
 import { CssBaseline, Theme, ThemeProvider } from '@mui/material';
 import { CustomSnackBarProvider } from '../contexts/CustomSnackBarContext';
@@ -16,6 +24,63 @@ import i18n from '../i18n';
 import { UserTypeFilterProvider } from 'providers/UserTypeFilterProvider';
 
 export type Mode = 'dark' | 'light' | 'system';
+
+function AndroidBackButtonHandler() {
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const pathnameRef = useRef(pathname);
+
+  useEffect(() => {
+    pathnameRef.current = pathname;
+  }, [pathname]);
+
+  useEffect(() => {
+    if (
+      !Capacitor.isNativePlatform() ||
+      Capacitor.getPlatform() !== 'android'
+    ) {
+      return;
+    }
+
+    let isMounted = true;
+    let listener: PluginListenerHandle | undefined;
+
+    void CapacitorApp.addListener('backButton', () => {
+      const action = getAndroidBackAction(
+        pathnameRef.current,
+        window.history.state?.idx
+      );
+
+      if (action === 'back') {
+        navigate(-1);
+      } else if (action === 'home') {
+        navigate('/', { replace: true });
+      } else {
+        void CapacitorApp.exitApp();
+      }
+    })
+      .then((handle) => {
+        if (isMounted) {
+          listener = handle;
+        } else {
+          void handle.remove();
+        }
+      })
+      .catch((error: unknown) => {
+        console.error(
+          'Unable to register Android back-button listener.',
+          error
+        );
+      });
+
+    return () => {
+      isMounted = false;
+      if (listener) void listener.remove();
+    };
+  }, [navigate]);
+
+  return null;
+}
 
 const AppRoutes = () => {
   const updatedRoutesConfig = [...routesConfig];
@@ -61,6 +126,7 @@ function App() {
           <CustomSnackBarProvider>
             <UserTypeFilterProvider>
               <BrowserRouter>
+                <AndroidBackButtonHandler />
                 <Navbar
                   mode={mode}
                   onChangeMode={() => {

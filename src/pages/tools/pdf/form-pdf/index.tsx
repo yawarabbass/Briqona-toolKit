@@ -6,6 +6,7 @@ import { PDFDocument, rgb, StandardFonts } from 'pdf-lib';
 import { useTranslation } from 'react-i18next';
 import 'react-pdf/dist/esm/Page/TextLayer.css';
 import 'react-pdf/dist/esm/Page/AnnotationLayer.css';
+import { downloadBlob } from '@utils/download';
 
 pdfjs.GlobalWorkerOptions.workerSrc =
   '//cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
@@ -147,13 +148,7 @@ export default function DragDropPdfEditor() {
     const blob = new Blob([new Uint8Array(pdfBytesOut)], {
       type: 'application/pdf'
     });
-    const url = URL.createObjectURL(blob);
-
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'edited.pdf';
-    a.click();
-    URL.revokeObjectURL(url);
+    await downloadBlob(blob, 'edited.pdf');
   };
 
   // styling

@@ -4,6 +4,7 @@ import { CustomSnackBarContext } from '../../contexts/CustomSnackBarContext';
 import InputHeader from '../InputHeader';
 import ResultFooter from './ResultFooter';
 import { useTranslation } from 'react-i18next';
+import { downloadBlob } from '@utils/download';
 import Editor from '@monaco-editor/react';
 import mime from 'mime';
 import {
@@ -45,14 +46,7 @@ export default function ToolCodeResult({
     const blob = new Blob([value], {
       type: mimeType
     });
-    const url = window.URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    window.URL.revokeObjectURL(url);
+    void downloadBlob(blob, filename);
   };
 
   return (

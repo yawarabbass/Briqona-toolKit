@@ -7,6 +7,7 @@ import { replaceSpecialCharacters } from '@utils/string';
 import mime from 'mime';
 import { globalInputHeight } from '../../config/uiConfig';
 import { useTranslation } from 'react-i18next';
+import { downloadBlob } from '@utils/download';
 
 export default function ToolTextResult({
   title = 'Result',
@@ -39,14 +40,7 @@ export default function ToolTextResult({
     const blob = new Blob([value], {
       type: mimeType
     });
-    const url = window.URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    window.URL.revokeObjectURL(url);
+    void downloadBlob(blob, filename);
   };
   return (
     <Box>
