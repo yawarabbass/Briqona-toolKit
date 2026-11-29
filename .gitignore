@@ -46,3 +46,10 @@ dist.zip
 error.txt
 
 .idea/
+
+# Android release signing files
+*.jks
+*.keystore
+*.p12
+*.pfx
+key.properties
